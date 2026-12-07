@@ -1,0 +1,1059 @@
+/* =====================================
+   01. 기본 디자인 — 유럽풍 빈티지 도서관
+===================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --gold: #B8934A;
+    --gold-light: #E8D49A;
+    --cream: #F8F3E7;
+    --paper: #F1E6CC;
+    --text: #3B2A1E;
+    --wine: #6D2E34;
+    --forest: #2F4A3A;
+    --leather: linear-gradient(#2d1d14, #1f130d);
+    --serif: 'Playfair Display', 'Gowun Batang', serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body {
+    /* 딥 그린 세로 줄무늬 벽지 */
+    background:
+        linear-gradient(#0000 0, #1a100b99 100%),
+        repeating-linear-gradient(90deg, #24382d 0 46px, #2a4033 46px 48px);
+    background-attachment: fixed;
+    color: var(--cream);
+    font-family: 'Gowun Batang', 'Noto Sans KR', serif;
+}
+
+button, input, textarea { font-family: inherit; }
+button { cursor: pointer; border: none; }
+
+
+/* =====================================
+   02. 상단 메뉴 — 얇고 단순한 서재 헤더
+===================================== */
+
+.topbar {
+    height: 68px;
+    padding: 0 4%;
+    background: linear-gradient(#17100b, #0f0a07);
+    border-bottom: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 16px #00000060;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.main-nav { height: 100%; display: flex; gap: 6px; }
+
+.nav-btn {
+    min-width: 64px;
+    padding: 0 8px;
+    background: none;
+    color: #9C8E78;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    transition: color .2s;
+}
+
+.nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn span { font-size: 11px; }
+.nav-btn:hover, .nav-btn.active { color: var(--gold-light); }
+
+/* 현재 메뉴: 금색 선 + 다이아몬드 */
+.nav-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    transform: translateX(-50%);
+}
+.nav-btn.active::before {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.user-area { display: flex; align-items: center; gap: 10px; }
+
+.level-box {
+    border: 1px solid #725A35;
+    border-radius: 20px;
+    background: #00000030;
+    padding: 6px 14px 8px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.level-box .dot { margin: 0 5px; color: var(--gold); }
+#levelRemain { color: #C9B68C; }
+
+.level-progress { width: 100%; height: 3px; background: #55422C; margin-top: 5px; border-radius: 10px; }
+.level-progress div { width: 0; height: 100%; background: var(--gold); border-radius: 10px; transition: width .4s; }
+
+.nickname-btn {
+    border: 1px solid #725A35;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--cream);
+    padding: 9px 14px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   03. 페이지 기본
+===================================== */
+
+.main-content { width: min(1100px, 92%); margin: 0 auto; padding: 48px 0 80px; }
+
+.page { display: none; animation: appear .35s ease; }
+.page.active { display: block; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading { text-align: center; margin: 15px 0 35px; }
+
+.page-heading > span,
+.welcome-sub,
+.section-top > span,
+.gold-label,
+.paper-header {
+    font-family: var(--serif);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.page-heading > span, .welcome-sub, .section-top > span { color: var(--gold); font-size: 12px; }
+
+.page-heading h1 { color: var(--gold-light); font-size: 31px; margin: 12px 0; }
+
+.page-heading h1::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 7px;
+    margin: 14px auto 0;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.page-heading p { color: #B7A487; font-size: 13px; }
+
+
+/* =====================================
+   04. 버튼 (버건디 가죽 + 금박)
+===================================== */
+
+.gold-button {
+    background: linear-gradient(#7B343B, #541C23);
+    color: var(--gold-light);
+    font-weight: 700;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 25px;
+    letter-spacing: .5px;
+    box-shadow: inset 0 0 0 2px #00000030, 0 4px 10px #00000060;
+    transition: .2s;
+}
+
+.gold-button:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+
+/* =====================================
+   05. 어두운 가죽 패널 공통
+===================================== */
+
+.welcome-card, .earth-section, .daily-message, .stat-card,
+.record-detail, .goal-banner, .profile-card {
+    background: var(--grain), var(--leather);
+    border: 1px solid var(--gold);
+    outline: 1px solid #B8934A66;
+    outline-offset: -7px;
+    border-radius: 5px;
+    box-shadow: 0 12px 28px #00000045;
+}
+
+.welcome-card { max-width: 880px; margin: 5px auto 28px; padding: 45px 35px; text-align: center; position: relative; }
+
+.online-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #00000040;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 9px 15px;
+    margin-bottom: 18px;
+}
+
+.online-label span { width: 7px; height: 7px; border-radius: 50%; background: #A8C68D; }
+
+.welcome-card h1 { color: var(--gold-light); font-size: 36px; line-height: 1.55; margin: 12px 0; }
+
+.welcome-desc { font-size: 13px; line-height: 2; color: #C7B697; margin-bottom: 25px; }
+
+.welcome-date { position: absolute; right: 30px; bottom: 25px; font-size: 11px; color: #B49A6C; }
+
+
+/* =====================================
+   06. 지구 섹션
+===================================== */
+
+.earth-section { padding: 35px 20px 25px; overflow: hidden; }
+
+.section-top { text-align: center; }
+.section-top h2 { font-size: 27px; color: var(--gold-light); margin: 13px 0 7px; }
+.section-top p { color: #B9A78A; font-size: 12px; }
+
+.earth-stage { width: 100%; max-width: 640px; height: 520px; margin: 15px auto 0; position: relative; }
+
+.earth {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 245px;
+    height: 285px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.earth-circle {
+    width: 210px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 145px;
+    background: radial-gradient(circle, #E4D8B9, #89937B);
+    box-shadow: 0 0 45px #D6B66D30;
+    animation: floatEarth 5s ease-in-out infinite;
+}
+
+.earth strong { font-size: 10px; letter-spacing: 2px; color: var(--gold-light); margin-top: 15px; }
+.earth > span { font-size: 11px; color: #BDAA89; margin-top: 7px; }
+
+@keyframes floatEarth { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.bubble {
+    position: absolute;
+    width: 110px;
+    height: 105px;
+    border-radius: 48% 52% 55% 45%;
+    border: 2px solid #B8934A88;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 7px 20px #00000030;
+    transition: transform .25s;
+    z-index: 4;
+    animation: floatBubble 4s ease-in-out infinite;
+}
+
+.bubble:hover { transform: scale(1.1); }
+.bubble span { font-size: 26px; color: #746448; }
+.bubble p { font-size: 10px; color: #4C3B2C; line-height: 1.6; font-weight: 700; }
+
+@keyframes floatBubble { 0%, 100% { margin-top: 0; } 50% { margin-top: -8px; } }
+
+.b1 { top: 10px; left: 22%; background: #D8D8C7; }
+.b2 { top: 10px; right: 22%; background: #E9D6AC; }
+.b3 { top: 175px; left: 7%; background: #DCC7BE; }
+.b4 { top: 175px; right: 7%; background: #CBD4BF; }
+.b5 { top: 330px; left: 20%; background: #D6C9D8; }
+.b6 { top: 330px; right: 20%; background: #E8D5B9; }
+.b7 { top: 405px; left: 50%; transform: translateX(-50%); background: #D8D9C8; z-index: 5; }
+.b7:hover { transform: translateX(-50%) scale(1.1); }
+
+.bubble.answered { border: 3px solid #A58B58; }
+
+.bubble.answered::after {
+    content: "✓";
+    position: absolute;
+    top: -5px;
+    right: 3px;
+    background: #64744F;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+}
+
+.decoration { position: absolute; color: var(--gold); font-style: normal; pointer-events: none; }
+.star { font-size: 24px; }
+.s1 { top: 95px; left: 33%; }
+.s2 { top: 80px; right: 33%; }
+.s3 { top: 335px; left: 33%; }
+.s4 { top: 345px; right: 33%; }
+.cloud { color: #AFA58C; font-size: 25px; }
+.c1 { top: 250px; left: 27%; }
+.c2 { top: 250px; right: 27%; }
+
+.earth-footer { text-align: center; font-size: 12px; color: #C3AF8D; margin-top: 12px; }
+
+
+/* =====================================
+   07. 오늘의 메시지 / 통계
+===================================== */
+
+.daily-message { margin-top: 25px; padding: 28px; }
+.gold-label { color: #BFA16B; font-size: 12px; }
+.daily-message h2 { color: var(--gold-light); margin: 12px 0; font-size: 20px; }
+.daily-message p { font-size: 12px; color: #B4A186; }
+.daily-message button { margin-top: 17px; background: transparent; color: var(--gold); font-size: 12px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 20px; }
+.stat-card { padding: 22px; border-radius: 4px; }
+.stat-card span { font-size: 23px; }
+.stat-card p { color: #B9A589; font-size: 11px; margin: 12px 0 7px; }
+.stat-card strong { color: var(--gold-light); font-size: 23px; }
+
+
+/* =====================================
+   08. 낡은 종이 카드 / 일기
+===================================== */
+
+.paper-card, .modal-card {
+    background: var(--grain), var(--paper);
+    color: var(--text);
+    border: 1px solid #A8864A;
+    outline: 1px solid #B8934A88;
+    outline-offset: -8px;
+    border-radius: 4px;
+}
+
+.paper-card { padding: 35px; box-shadow: 0 10px 30px #00000040; }
+
+.paper-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 3px double #C9B27E;
+    color: #8F7344;
+    font-size: 12px;
+}
+
+.paper-header input { background: #FBF4E2; border: 1px solid #D5C6A8; padding: 7px; border-radius: 3px; }
+
+.paper-title { margin: 30px 0; }
+.paper-title span { color: #B39765; font-size: 25px; }
+.paper-title h2 { margin: 10px 0; font-size: 23px; }
+.paper-title p, .save-notice { font-size: 12px; color: #8A775C; }
+
+.paper-card > label { display: block; margin: 23px 0 10px; font-weight: 700; font-size: 13px; }
+
+.paper-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid #D7C9AD;
+    background: #FBF4E2;
+    border-radius: 3px;
+    padding: 15px;
+    resize: vertical;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.paper-card textarea:focus, .modal-card textarea:focus, .modal-card input:focus { border-color: var(--wine); }
+
+.mood-list { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.mood { min-width: 76px; padding: 12px; background: #EAE1D0; border-radius: 6px; font-size: 20px; line-height: 1.4; color: #6B4A30; border: 1px solid transparent; transition: transform .2s; }
+.mood:hover { transform: translateY(-3px); }
+.mood-ico { display: block; width: 46px; height: 46px; margin: 0 auto; transition: transform .25s; }
+.mood:hover .mood-ico { transform: rotate(-6deg) scale(1.08); }
+.mood.selected .mood-ico { transform: scale(1.12); filter: drop-shadow(0 2px 3px #6D2E3466); }
+.mood small { display: block; font-size: 10px; margin-top: 5px; color: #67523C; }
+.mood.selected { border-color: var(--wine); background: #E4D3B0; }
+
+.save-diary { width: 100%; margin-top: 28px; }
+.save-notice { text-align: center; margin-top: 12px; }
+
+
+/* =====================================
+   09. 달력
+===================================== */
+
+.calendar-card { max-width: 850px; margin: auto; }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.calendar-header button { background: #E5D8C0; color: #4D3926; border-radius: 4px; padding: 10px 15px; }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; text-align: center; }
+
+.calendar-day { min-height: 58px; background: #ECE5D6; color: #53412E; border-radius: 3px; padding: 10px 2px; cursor: pointer; font-size: 13px; }
+.calendar-day.weekday { background: transparent; color: #9A8363; font-weight: 700; cursor: default; min-height: 30px; }
+.calendar-day.has-record { background: #C9D4B7; font-weight: 700; }
+.calendar-day.selected { outline: 2px solid var(--wine); }
+
+.plant-icon { display: block; font-size: 13px; margin-top: 4px; }
+.calendar-guide { color: #8E795D; font-size: 11px; margin-top: 20px; }
+
+.record-detail { margin-top: 20px; padding: 25px; line-height: 2; }
+.record-detail h3 { color: var(--gold-light); margin-bottom: 10px; }
+.record-detail p { font-size: 12px; color: #C7B596; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-detail button { background: transparent; color: var(--gold); margin-top: 15px; }
+
+
+/* =====================================
+   10. 목표
+===================================== */
+
+.goal-banner { text-align: center; padding: 35px; margin-bottom: 20px; }
+.goal-banner span { font-size: 35px; }
+.goal-banner h2 { color: var(--gold-light); margin: 12px; }
+.goal-banner p { font-size: 12px; color: #B8A384; }
+
+.goal-input-row { display: flex; gap: 10px; margin: 18px 0 35px; }
+.goal-input-row input { flex: 1; min-width: 0; padding: 13px; background: #FBF4E2; border: 1px solid #D5C6A8; border-radius: 3px; }
+
+.goal-list-header { display: flex; justify-content: space-between; border-bottom: 1px solid #D9CCB5; padding-bottom: 15px; }
+.goal-list-header span { font-size: 12px; color: #8C7555; }
+
+.goal-item { display: flex; justify-content: space-between; padding: 17px 5px; border-bottom: 1px solid #E2D8C6; gap: 10px; }
+.goal-item label { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; font-size: 13px; }
+.goal-item input { accent-color: var(--forest); width: 17px; height: 17px; }
+.goal-item.done span { text-decoration: line-through; color: #A99C88; }
+
+.delete-goal { color: #9B8061; background: transparent; font-size: 12px; }
+.empty-goal { text-align: center; color: #9B8061; padding: 30px; font-size: 12px; }
+
+
+/* =====================================
+   11. 프로필 / 서재 장면
+===================================== */
+
+.profile-card { display: flex; align-items: center; justify-content: center; gap: 55px; padding: 35px; margin-bottom: 25px; }
+
+.scene-wrap {
+    width: 260px;
+    min-width: 260px;
+    padding: 10px;
+    background: #1b100a;
+    border: 1px solid var(--gold);
+    outline: 3px double #B8934A99;
+    outline-offset: 3px;
+    text-align: center;
+}
+
+.scene-wrap svg { display: block; width: 100%; height: auto; }
+
+.avatar-caption { display: block; margin-top: 8px; color: var(--gold); font-family: var(--serif); font-style: italic; font-size: 11px; letter-spacing: 2px; }
+
+.profile-info h2 { color: var(--gold-light); font-size: 28px; margin: 12px 0; }
+.profile-info > p { font-size: 12px; color: #B7A487; margin-bottom: 22px; }
+.profile-level { color: var(--gold); font-family: var(--serif); font-style: italic; font-size: 15px; margin-bottom: 12px; }
+.profile-points { color: #D6C4A0; font-size: 13px; margin-bottom: 8px; }
+.profile-points strong { color: var(--gold-light); font-size: 19px; margin-left: 10px; }
+
+.xp-next { color: #C9B68C; font-size: 12px; margin-bottom: 18px; }
+.xp-bar { width: 220px; height: 5px; margin-top: 7px; background: #55422C; border-radius: 3px; }
+.xp-bar div { height: 100%; background: var(--gold); border-radius: 3px; }
+
+
+/* =====================================
+   12. 캐릭터 스튜디오
+===================================== */
+
+.character-card { margin-bottom: 25px; }
+
+.shop-heading { display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+.shop-heading h2, .collection-card h2 { font-size: 22px; margin: 9px 0; }
+.shop-heading p, .collection-card > p { color: #7F6C50; font-size: 12px; }
+
+.shop-points { background: #E9DFC9; border: 1px solid #C9B27E; border-radius: 20px; padding: 10px 15px; color: var(--wine); white-space: nowrap; font-size: 13px; }
+
+.tab-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0 16px; border-bottom: 1px solid #C9B27E; }
+.tab { padding: 9px 16px; background: none; color: #8a7350; font: inherit; border-bottom: 3px solid transparent; }
+.tab.on { color: var(--wine); border-color: var(--wine); font-weight: 700; }
+
+.item-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+.item-card { font: inherit; cursor: pointer; color: inherit; width: 100%; border: 1px solid #D7C8A9; background: #FBF4E2; padding: 10px; border-radius: 4px; text-align: center; }
+.item-card.on { border-color: var(--wine); box-shadow: 0 0 0 2px #6D2E3466; }
+
+.item-image { height: 110px; border-radius: 3px; background: #1b100a; margin-bottom: 10px; overflow: hidden; }
+.item-image svg { display: block; width: 100%; height: 100%; }
+
+.item-card.locked .item-image { filter: grayscale(1) brightness(.55); }
+.item-card.locked .item-name { color: #9b8a70; }
+
+.item-name { font-size: 12px; font-weight: 700; color: #4A3828; min-height: 35px; display: flex; justify-content: center; align-items: center; }
+.item-price { font-size: 11px; color: #8B6B3E; margin: 5px 0 2px; }
+
+.collection-card { margin-bottom: 20px; }
+#collectionList { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.collection-tag { padding: 9px 14px; border-radius: 20px; background: #E9DFC9; border: 1px solid #D4C193; color: #675139; font-size: 11px; }
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+    z-index: 200;
+    background: #2A1A12;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    outline: 1px solid #B8934A88;
+    outline-offset: -5px;
+    padding: 18px 28px;
+    text-align: center;
+    line-height: 1.8;
+    animation: toastIn .5s;
+}
+
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 16px); } }
+
+.steam { animation: steam 3s ease-in-out infinite; }
+@keyframes steam { 50% { opacity: .1; transform: translateY(-3px); } }
+
+
+/* =====================================
+   13. 모달
+===================================== */
+
+.modal-overlay { position: fixed; inset: 0; background: #080604CC; backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+.modal-overlay.show { display: flex; }
+
+.modal-card { width: 100%; max-width: 430px; padding: 38px 30px; position: relative; text-align: center; }
+
+.close-modal { position: absolute; right: 18px; top: 12px; background: transparent; font-size: 27px; color: #8B7558; }
+.modal-icon { font-size: 40px; margin-bottom: 15px; }
+.modal-card h2 { font-size: 22px; margin: 14px 0; }
+.modal-card p { font-size: 12px; color: #7F6C50; margin-bottom: 18px; line-height: 1.7; }
+
+.modal-card textarea, .modal-card input { width: 100%; border: 1px solid #D5C6A8; background: #FBF4E2; border-radius: 3px; padding: 14px; outline: none; font-size: 13px; }
+.modal-card textarea { min-height: 120px; resize: vertical; }
+.modal-card .gold-button { width: 100%; margin-top: 15px; }
+.modal-card > small { display: block; color: #8A775C; font-size: 10px; margin-top: 12px; }
+
+
+/* =====================================
+   14. 반응형
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .steam, .toast, .bubble, .earth-circle { animation: none; }
+}
+
+@media (max-width: 900px) {
+    .topbar { padding: 0 15px; gap: 8px; }
+    .brand { font-size: 18px; }
+    .main-nav { gap: 0; }
+    .nav-btn { min-width: 48px; }
+    .user-area { gap: 5px; }
+    .level-box .dot, #levelRemain { display: none; }
+    .nickname-btn { padding: 8px; }
+    .item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+    .topbar { height: auto; padding: 10px 12px 0; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .brand { width: 100%; justify-content: center; }
+    .main-nav { height: 58px; width: 100%; justify-content: space-around; }
+    .level-box .dot { display: inline; }
+    #levelRemain { display: inline; }
+    .nav-btn { min-width: 48px; }
+    .user-area { order: 2; width: 100%; justify-content: center; }
+    .main-nav { order: 3; }
+    .brand { align-self: auto; }
+    .nav-btn span { font-size: 10px; }
+    .point-box, .nickname-btn { font-size: 10px; }
+
+    .main-content { width: 94%; padding-top: 25px; }
+    .welcome-card { padding: 35px 15px; }
+    .welcome-card h1 { font-size: 26px; }
+    .welcome-date { position: static; margin-top: 20px; }
+
+    .earth-section { padding: 25px 8px; }
+    .earth-stage { height: 430px; }
+    .earth { top: 70px; width: 180px; }
+    .earth-circle { width: 150px; height: 150px; font-size: 105px; }
+    .bubble { width: 82px; height: 80px; }
+    .bubble span { font-size: 20px; }
+    .bubble p { font-size: 9px; }
+
+    .b1 { top: 5px; left: 6%; }
+    .b2 { top: 5px; right: 6%; }
+    .b3 { top: 125px; left: 0; }
+    .b4 { top: 125px; right: 0; }
+    .b5 { top: 270px; left: 6%; }
+    .b6 { top: 270px; right: 6%; }
+    .b7 { top: 345px; }
+
+    .cloud, .s4 { display: none; }
+    .earth-footer { font-size: 10px; }
+
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .paper-card { padding: 20px; }
+
+    .profile-card { flex-direction: column; gap: 25px; text-align: center; }
+    .scene-wrap { width: 100%; min-width: 0; max-width: 300px; }
+    .xp-bar { margin: 7px auto 0; }
+
+    .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .page-heading h1 { font-size: 24px; }
+}
+
+/* =====================================
+   20. 아바타 레이어 (헤어·의상 이미지 아틀라스)
+===================================== */
+
+.avatar-stage {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 400 / 460;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.avatar-hair-base {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 91.3043%;
+    background-repeat: no-repeat;
+    background-size: 300% 200%;
+}
+
+.avatar-sprite {
+    position: absolute;
+    display: block;
+    background-repeat: no-repeat;
+    background-size: 1000% 600%;
+    pointer-events: none;
+}
+
+.avatar-outfit { z-index: 3; left: 10%; top: 45%; width: 80%; height: 80%; }
+.avatar-dress { z-index: 4; left: 0; top: 39%; width: 100%; height: 100%; }
+.avatar-outer { z-index: 5; left: 8%; top: 42%; width: 84%; height: 84%; }
+.avatar-accessory { z-index: 8; }
+
+.avatar-stage-shade {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    pointer-events: none;
+}
+
+.item-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #493229;
+    border: 1px solid #DCC6AE;
+}
+
+.item-sprite {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+}
+
+.hair-preview { background-size: 300% 200%; }
+.wardrobe-preview { background-size: 1000% 600%; }
+
+.item-card { overflow: hidden; transition: .2s; }
+.item-card:hover { transform: translateY(-3px); box-shadow: 0 5px 12px #00000015; }
+.item-card.locked { cursor: not-allowed; }
+
+.item-card .locked-label {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF5E7;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(38, 25, 20, .55);
+}
+
+.toast { max-width: 90%; }
+
+@media (max-width: 650px) {
+    .shop-heading { align-items: flex-start; flex-direction: column; }
+}
+
+
+/* =====================================
+   21. MY — 방 장면과 꾸미기 카드
+===================================== */
+
+/* ---------- 프로필 (슬림) ---------- */
+
+.profile-card.slim {
+    padding: 26px 35px;
+    margin-bottom: 22px;
+}
+
+.profile-card.slim .profile-info {
+    text-align: center;
+}
+
+.profile-card.slim .profile-info h2 {
+    margin: 8px 0;
+}
+
+.profile-card.slim .profile-info > p {
+    margin-bottom: 14px;
+}
+
+.profile-card.slim .xp-bar {
+    margin: 7px auto 0;
+}
+
+
+/* ---------- 방 장면 (히어로) ---------- */
+
+.room-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #D8BFA6;
+    background: #6E4D3F;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    margin-bottom: 22px;
+}
+
+.room-back,
+.room-front {
+    position: absolute;
+    inset: 0;
+}
+
+.room-back svg,
+.room-front svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.room-front {
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* 아바타: 책상 위로 상체만 보이게 */
+
+.room-avatar {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 20%;
+    height: 80%;
+    aspect-ratio: 400 / 460;
+    transform: translateX(-50%);
+}
+
+.room-avatar .avatar-stage {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.room-avatar .avatar-stage-shade {
+    display: none;
+}
+
+.room-zoom {
+    position: absolute;
+    z-index: 5;
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid #E3CDBB;
+    background: rgba(251, 241, 230, .93);
+    color: #5A4030;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.room-zoom:hover {
+    background: #fff;
+}
+
+.room-modal-card {
+    max-width: 960px;
+    padding: 14px;
+}
+
+.room-modal-card .room-scene {
+    margin-bottom: 0;
+}
+
+
+/* ---------- 꾸미기 카드 (파스텔 크림) ---------- */
+
+.character-card {
+    background: #FBF3EA;
+    border-color: #E4CFB8;
+}
+
+.tab-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0 18px;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 6px;
+    border: 1px solid #EBD7C4;
+    border-radius: 16px;
+    background: #F6E9DB;
+    color: #6B5242;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.tab svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tab.on {
+    background: #5A3F32;
+    border-color: #5A3F32;
+    color: #fff;
+    font-weight: 700;
+}
+
+.shop-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.shop-sub h2 {
+    font-size: 24px;
+    color: #4A3626;
+}
+
+.chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    padding: 7px 15px;
+    border: 1px solid #E5D3C0;
+    border-radius: 16px;
+    background: #FBF3EA;
+    color: #7B6454;
+    font-size: 12px;
+}
+
+.chip.on {
+    background: #5A3F32;
+    border-color: #5A3F32;
+    color: #fff;
+}
+
+
+/* ---------- 아이템 카드 ---------- */
+
+.item-card {
+    background: #FFF9F1;
+    border: 1px solid #EBD7C4;
+    border-radius: 18px;
+}
+
+.item-card.on {
+    border: 2px solid #D76B87;
+    background: #FFF5EA;
+}
+
+.item-image {
+    border-radius: 12px;
+}
+
+.item-image.light {
+    background: #F6E9DC;
+    border-color: #EBD7C4;
+}
+
+.item-price {
+    margin-top: 6px;
+    padding: 9px 4px;
+    border-radius: 12px;
+    background: linear-gradient(#F3DEAE, #E3C27F);
+    color: #5A4030;
+    font-weight: 700;
+}
+
+.item-card.on .item-price {
+    background: #EFE2CF;
+    color: #9A8670;
+}
+
+.item-card.locked .item-price {
+    background: #E8E1D6;
+    color: #A39888;
+}
+
+
+/* ---------- 반응형 ---------- */
+
+@media (max-width: 900px) {
+    .tab-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .room-scene {
+        border-radius: 14px;
+    }
+
+    .shop-sub {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .room-zoom {
+        right: 8px;
+        bottom: 8px;
+        padding: 7px 12px;
+    }
+
+    .profile-card.slim {
+        padding: 22px 16px;
+    }
+}
+
+.room-modal-card .close-modal {
+    z-index: 6;
+    right: 22px;
+    top: 18px;
+    color: #fff;
+    text-shadow: 0 1px 4px #000;
+}
+
+/* =====================================
+   새 헤어 이미지 10종 적용
+===================================== */
+
+/* 원본 이미지 비율 유지 */
+.avatar-stage {
+    aspect-ratio: 1312 / 1199;
+    background: transparent;
+    overflow: visible;
+}
+
+.avatar-hair-base {
+    width: 100%;
+    height: 100%;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+}
+
+/* 방 속 캐릭터에도 동일한 헤어 적용 */
+.room-avatar {
+    height: 88%;
+    aspect-ratio: 1312 / 1199;
+    bottom: 12%;
+}
+
+.room-avatar .avatar-stage {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1312 / 1199;
+}
+
+/* 헤어 선택 카드 */
+.hair-preview-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+@media (max-width: 650px) {
+    .room-avatar {
+        height: 86%;
+        bottom: 14%;
+    }
+}

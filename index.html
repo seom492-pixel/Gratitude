@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하루서재 | My Gratitude Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">☾ <span>하루서재</span></div>
+
+    <nav class="main-nav">
+        <button class="nav-btn active" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V8a5 5 0 0 1 10 0v13M5 21h14"/><circle cx="14.5" cy="14.5" r=".7"/></svg><span>홈</span></button>
+        <button class="nav-btn" data-page="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5A1.5 1.5 0 0 0 5.5 22H19v-3M9 8h6"/></svg><span>감사일기</span></button>
+        <button class="nav-btn" data-page="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>달력</span></button>
+        <button class="nav-btn" data-page="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg><span>목표</span></button>
+        <button class="nav-btn" data-page="my"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>MY</span></button>
+    </nav>
+
+    <div class="user-area">
+        <div class="level-box">
+            <span id="levelText">Lv.1</span><span class="dot">·</span><span id="levelRemain"></span>
+            <div class="level-progress"><div id="levelBar"></div></div>
+        </div>
+        <button class="nickname-btn" id="openProfile">📇 열람자 카드</button>
+    </div>
+</header>
+
+
+<main class="main-content">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="page active">
+
+    <div class="welcome-card">
+        <div class="online-label"><span></span> 나만의 작은 감사 서재</div>
+        <p class="welcome-sub">WELCOME TO MY LIBRARY</p>
+        <h1><span id="welcomeName">소중한 하루</span>님,<br>오늘은 어떤 하루였나요?</h1>
+        <p class="welcome-desc">
+            평범한 하루 속에서도 감사할 일은 분명 존재해요.<br>
+            오늘의 작은 행복을 하나씩 발견해 보세요.
+        </p>
+        <button class="gold-button" id="goDiary">오늘의 감사 기록하기 →</button>
+        <div class="welcome-date" id="todayDate"></div>
+    </div>
+
+    <div class="earth-section">
+        <div class="section-top">
+            <span>✦ TODAY'S GRATITUDE ✦</span>
+            <h2>오늘의 감사 한 방울</h2>
+            <p>물방울을 눌러 오늘의 소중한 순간을 기록해 보세요.</p>
+        </div>
+
+        <div class="earth-stage">
+            <button class="bubble b1" data-question="weather"><span>☁</span><p>오늘의 날씨는<br>어땠나요?</p></button>
+            <button class="bubble b2" data-question="happy"><span>☀</span><p>오늘 가장<br>좋았던 일은?</p></button>
+            <button class="bubble b3" data-question="person"><span>♡</span><p>오늘 고마웠던<br>사람은?</p></button>
+            <button class="bubble b4" data-question="nature"><span>♧</span><p>오늘 발견한<br>작은 행복은?</p></button>
+            <button class="bubble b5" data-question="comfort"><span>☁</span><p>나를 편안하게<br>해준 것은?</p></button>
+            <button class="bubble b6" data-question="praise"><span>☆</span><p>오늘 나를<br>칭찬한다면?</p></button>
+
+            <div class="earth">
+                <div class="earth-circle">🌍</div>
+                <strong>MY LITTLE PLANET</strong>
+                <span>감사로 채워지는 나의 하루</span>
+            </div>
+
+            <button class="bubble b7" data-question="tomorrow"><span>☾</span><p>내일 기대되는<br>일은?</p></button>
+
+            <i class="decoration star s1">✦</i>
+            <i class="decoration star s2">✧</i>
+            <i class="decoration star s3">✦</i>
+            <i class="decoration star s4">✧</i>
+            <i class="decoration cloud c1">☁</i>
+            <i class="decoration cloud c2">☁</i>
+        </div>
+
+        <div class="earth-footer">❧ 오늘의 작은 감사가 모여 나만의 세상이 만들어져요.</div>
+    </div>
+
+    <div class="daily-message">
+        <span class="gold-label">TODAY'S MESSAGE</span>
+        <h2 id="dailyQuestion">오늘 나를 웃게 만든 순간은 무엇인가요?</h2>
+        <p>잠시 멈춰 나의 하루를 돌아보세요.</p>
+        <button id="randomQuestion">다른 질문 만나기 ↻</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><span>📖</span><p>감사일기</p><strong id="diaryCount">0일</strong></div>
+        <div class="stat-card"><span>💧</span><p>감사 한 방울</p><strong id="answerCount">0개</strong></div>
+        <div class="stat-card"><span>🌱</span><p>나의 목표</p><strong id="goalCount">0개</strong></div>
+        <div class="stat-card"><span>✦</span><p>경험치</p><strong id="myPoints">0 XP</strong></div>
+    </div>
+
+</section>
+
+
+<!-- ================= DIARY ================= -->
+<section id="diary" class="page">
+    <div class="page-heading">
+        <span>MY GRATITUDE JOURNAL</span>
+        <h1>오늘의 감사일기 ✎</h1>
+        <p>소중했던 순간들을 나만의 책에 기록해 보세요.</p>
+    </div>
+
+    <div class="paper-card">
+        <div class="paper-header">
+            <span>MY DAILY JOURNAL</span>
+            <input type="date" id="diaryDate">
+        </div>
+
+        <div class="paper-title">
+            <span>❧</span>
+            <h2>오늘은 어떤 하루였나요?</h2>
+            <p>아주 사소한 일이라도 괜찮아요.</p>
+        </div>
+
+        <label>01. 오늘 감사했던 첫 번째 순간 🌷</label>
+        <textarea id="gratitude1" placeholder="오늘 나에게 행복을 준 순간은..."></textarea>
+
+        <label>02. 오늘 감사했던 두 번째 순간 🌿</label>
+        <textarea id="gratitude2" placeholder="고마웠던 사람이나 소중했던 일은..."></textarea>
+
+        <label>03. 오늘 감사했던 세 번째 순간 ☀</label>
+        <textarea id="gratitude3" placeholder="평범하지만 감사했던 순간은..."></textarea>
+
+        <label>오늘의 기분은 어땠나요?</label>
+        <div class="mood-list">
+            <button class="mood" data-mood="행복"><svg class="mood-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="19" fill="#F7E2B0" stroke="#7A5430" stroke-width="1.8"/><path d="M12 15Q18 6 28 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="13.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><ellipse cx="34.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><path d="M14 23Q17.5 18 21 23M27 23Q30.5 18 34 23" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 30Q24 40 31 30Z" fill="#B5575A" stroke="#4A3226" stroke-width="2" stroke-linejoin="round"/><path d="M20.5 34.5Q24 37 27.5 34.5" stroke="#E9A39A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><small>행복</small></button>
+            <button class="mood" data-mood="평온"><svg class="mood-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="19" fill="#F7E2B0" stroke="#7A5430" stroke-width="1.8"/><path d="M12 15Q18 6 28 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="13.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><ellipse cx="34.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><path d="M14 24Q17.5 28 21 24M27 24Q30.5 28 34 24" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 33Q24 36 28 33" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 9q4 1 4 5q-4 0-4-5z" fill="#7E9B6B"/></svg><small>평온</small></button>
+            <button class="mood" data-mood="뿌듯"><svg class="mood-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="19" fill="#F7E2B0" stroke="#7A5430" stroke-width="1.8"/><path d="M12 15Q18 6 28 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="13.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><ellipse cx="34.5" cy="30" rx="4" ry="2.6" fill="#E9A39A" opacity=".7"/><circle cx="17.5" cy="23" r="3.4" fill="#4A3226"/><circle cx="30.5" cy="23" r="3.4" fill="#4A3226"/><circle cx="18.6" cy="21.8" r="1.2" fill="#fff"/><circle cx="31.6" cy="21.8" r="1.2" fill="#fff"/><path d="M19 31Q24 37 29 31" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 6c-2-3-6 0-3 3l3 3 3-3c3-3-1-6-3-3z" fill="#B5575A" transform="scale(.8) translate(10 1)"/></svg><small>뿌듯</small></button>
+            <button class="mood" data-mood="힘듦"><svg class="mood-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="19" fill="#F7E2B0" stroke="#7A5430" stroke-width="1.8"/><path d="M12 15Q18 6 28 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="13.5" cy="31" rx="3.6" ry="2.2" fill="#E9A39A" opacity=".55"/><ellipse cx="34.5" cy="31" rx="3.6" ry="2.2" fill="#E9A39A" opacity=".55"/><circle cx="17.5" cy="25" r="2.8" fill="#4A3226"/><circle cx="30.5" cy="25" r="2.8" fill="#4A3226"/><circle cx="18.4" cy="24" r="1" fill="#fff"/><circle cx="31.4" cy="24" r="1" fill="#fff"/><path d="M13 18L21 20M35 18L27 20" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 35Q24 31 28 35" stroke="#4A3226" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 29q2.6 3.4 0 5.2q-2.6-1.8 0-5.2z" fill="#8FB4D6" stroke="#4A3226" stroke-width="1"/></svg><small>힘듦</small></button>
+        </div>
+
+        <label>오늘의 나에게 한마디 💌</label>
+        <textarea id="selfMessage" placeholder="오늘도 수고한 나에게 따뜻한 말을 건네주세요."></textarea>
+
+        <button class="gold-button save-diary" id="saveDiary">감사일기 저장하기 ♡</button>
+        <p class="save-notice">처음 기록한 날에는 경험치 10 XP가 쌓여요.</p>
+    </div>
+</section>
+
+
+<!-- ================= CALENDAR ================= -->
+<section id="calendar" class="page">
+    <div class="page-heading">
+        <span>MY RECORDS</span>
+        <h1>감사의 순간 모아보기</h1>
+        <p>달력에서 내가 기록한 하루를 확인해 보세요.</p>
+    </div>
+
+    <div class="paper-card calendar-card">
+        <div class="calendar-header">
+            <button id="prevMonth">〈</button>
+            <h2 id="monthTitle"></h2>
+            <button id="nextMonth">〉</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <p class="calendar-guide">🌱 감사일기를 작성한 날이에요.</p>
+    </div>
+
+    <div class="record-detail" id="recordDetail">
+        <h3>📖 날짜를 선택해 주세요.</h3>
+        <p>선택한 날짜의 감사 기록을 확인할 수 있어요.</p>
+    </div>
+</section>
+
+
+<!-- ================= GOALS ================= -->
+<section id="goals" class="page">
+    <div class="page-heading">
+        <span>MY LITTLE GOALS</span>
+        <h1>나의 작은 목표 🌱</h1>
+        <p>작은 실천이 모여 나만의 성장이 됩니다.</p>
+    </div>
+
+    <div class="goal-banner">
+        <span>🌻</span>
+        <h2>오늘보다 조금 더 나은 내일을 위해</h2>
+        <p>이루고 싶은 목표를 하나씩 적어보세요.</p>
+    </div>
+
+    <div class="paper-card">
+        <h3>새로운 목표 추가하기</h3>
+        <div class="goal-input-row">
+            <input id="goalInput" placeholder="예: 하루 10분 책 읽기">
+            <button class="gold-button" id="addGoal">+ 추가</button>
+        </div>
+        <div class="goal-list-header">
+            <h3>나의 목표 목록</h3>
+            <span id="goalProgress">0 / 0 달성</span>
+        </div>
+        <div id="goalList"></div>
+    </div>
+</section>
+
+
+<!-- ================= MY / CHARACTER ================= -->
+<section id="my" class="page">
+    <div class="page-heading">
+        <span>MY PRIVATE LIBRARY</span>
+        <h1>나만의 서재와 캐릭터</h1>
+        <p>감사의 기록으로 레벨을 올리고, 나만의 공간과 캐릭터를 꾸며보세요.</p>
+    </div>
+
+    <div class="profile-card slim">
+        <div class="profile-info">
+            <span class="gold-label">MY LITTLE CHARACTER</span>
+            <h2 id="profileName">소중한 하루</h2>
+            <div class="profile-level" id="profileLevel">LV.1</div>
+            <div class="profile-points">✦ 경험치 <strong id="profilePoints">0 XP</strong></div>
+            <div class="xp-next" id="xpNext"></div>
+            <button class="gold-button" id="editNickname">열람자 이름 바꾸기</button>
+        </div>
+    </div>
+
+    <div class="room-scene" id="roomScene">
+        <div class="room-back" id="roomBack"></div>
+        <div class="room-avatar" id="sceneBox"></div>
+        <div class="room-front" id="roomFront"></div>
+        <button class="room-zoom" id="roomZoom">⤢ 전체보기</button>
+    </div>
+
+    <div class="paper-card character-card">
+        <div class="shop-heading">
+            <div>
+                <span class="gold-label">CHARACTER STUDIO</span>
+                <h2>나만의 캐릭터 꾸미기</h2>
+                <p>헤어와 옷, 반려동물과 책상까지 골라 나만의 방을 완성해 보세요.</p>
+            </div>
+            <span class="shop-points" id="shopLevel">Lv.1</span>
+        </div>
+
+        <div class="tab-row" id="shopTabs"></div>
+
+        <div class="shop-sub">
+            <h2 id="shopTitle">헤어</h2>
+            <div class="chip-row" id="chipRow"></div>
+        </div>
+
+        <div class="item-grid" id="itemGrid"></div>
+    </div>
+
+    <div class="paper-card collection-card">
+        <span class="gold-label">MY COLLECTION</span>
+        <h2>서고에 도착한 물건들</h2>
+        <p>해금된 아이템은 언제든 다시 착용할 수 있어요.</p>
+        <div id="collectionList"></div>
+    </div>
+</section>
+
+</main>
+
+
+<!-- 질문 모달 -->
+<div class="modal-overlay" id="questionModal">
+    <div class="modal-card">
+        <button class="close-modal" id="closeModal">×</button>
+        <div id="modalIcon" class="modal-icon">💧</div>
+        <span class="gold-label">MY LITTLE GRATITUDE</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <textarea id="modalAnswer" placeholder="나의 답변을 적어보세요..."></textarea>
+        <button class="gold-button" id="saveAnswer">감사 한 방울 저장하기 ♡</button>
+        <small>처음 답변을 저장하면 2 XP를 받을 수 있어요.</small>
+    </div>
+</div>
+
+
+<!-- 닉네임 모달 -->
+<div class="modal-overlay" id="profileModal">
+    <div class="modal-card">
+        <button class="close-modal" id="closeProfile">×</button>
+        <div class="modal-icon">📇</div>
+        <span class="gold-label">LIBRARY CARD</span>
+        <h2>열람자 카드를 만들어요.</h2>
+        <p>이 서재에서 불리고 싶은 이름을<br>카드에 적어 주세요.</p>
+        <input id="nicknameInput" maxlength="12" placeholder="열람자 이름을 적어 주세요.">
+        <button class="gold-button" id="saveNickname">이 이름으로 등록하기 ✒</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="roomModal">
+    <div class="modal-card room-modal-card">
+        <button class="close-modal" id="closeRoom">×</button>
+        <div class="room-scene" id="roomBig"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
